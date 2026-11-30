@@ -8,6 +8,7 @@ export const RESEARCH_PATH = "src/data/research";
 export const PUBLICATIONS_PATH = "src/data/publications";
 export const JOIN_ROLES_PATH = "src/data/join/roles";
 export const JOIN_FAQ_PATH = "src/data/join/faq";
+export const CONFERENCES_PATH = "src/data/conferences";
 
 const news = defineCollection({
   loader: glob({ pattern: "**/[^_]*.md", base: `./${NEWS_PATH}` }),
@@ -25,6 +26,8 @@ const news = defineCollection({
       canonicalURL: z.string().optional(),
       hideEditPost: z.boolean().optional(),
       timezone: z.string().optional(),
+      /** Slug of a src/data/conferences entry to show as a paper listing. */
+      conference: z.string().optional(),
     }),
 });
 
@@ -128,6 +131,70 @@ const joinFaq = defineCollection({
   }),
 });
 
+const link = z.object({ name: z.string(), url: z.string() });
+
+const conferencePaper = z.object({
+  title: z.string(),
+  type: z.enum(["oral", "spotlight", "poster"]).default("poster"),
+  authors: z.array(z.string()),
+  authorNotes: z.record(z.string()).optional(),
+  /** Slug of an entry in src/data/publications; its links are reused. */
+  publication: z.string().optional(),
+  links: z.array(link).optional(),
+});
+
+const conferences = defineCollection({
+  loader: glob({ pattern: "**/*.yaml", base: `./${CONFERENCES_PATH}` }),
+  schema: z.object({
+    name: z.string(),
+    title: z.string(),
+    description: z.string(),
+    locations: z.array(z.string()).default([]),
+    /** Slug of the related news post, if any. */
+    news: z.string().optional(),
+    papers: z
+      .array(
+        conferencePaper.extend({
+          city: z.string().optional(),
+          sessions: z
+            .array(
+              z.object({
+                kind: z.enum(["oral", "spotlight", "poster"]),
+                day: z.string(),
+                time: z.string(),
+                location: z.string(),
+                poster: z.string().optional(),
+              })
+            )
+            .default([]),
+        })
+      )
+      .default([]),
+    workshops: z
+      .array(
+        z.object({
+          short: z.string(),
+          name: z.string(),
+          url: z.string().optional(),
+          city: z.string().optional(),
+          day: z.string(),
+          time: z.string(),
+          location: z.string(),
+          papers: z
+            .array(
+              conferencePaper.extend({
+                /** Time of the workshop talk, for orals/spotlights. */
+                talk: z.string().optional(),
+                poster: z.string().optional(),
+              })
+            )
+            .default([]),
+        })
+      )
+      .default([]),
+  }),
+});
+
 export const collections = {
   news,
   team,
@@ -135,4 +202,5 @@ export const collections = {
   publications,
   joinRoles,
   joinFaq,
+  conferences,
 };

@@ -1,0 +1,152 @@
+# Tong Group at NeurIPS 2026: main-conference and workshop papers with
+# session times, rooms, and poster numbers. Rendered at /conferences/neurips-2026.
+#
+# Papers with a `publication` slug (a file name in src/data/publications/)
+# automatically pick up the links on that publication page; anything in
+# `links` here is added on top.
+
+name: NeurIPS 2026
+title: Tong Group at NeurIPS 2026
+description: Main-conference and workshop papers from the Tong Group at NeurIPS 2026 in Sydney and Atlanta, with session times, rooms, and poster numbers.
+locations:
+  - Sydney
+  - Atlanta
+news: neurips-2026-papers
+
+papers:
+  - title: Strong Stochastic Flow Maps
+    type: oral
+    city: Sydney
+    publication: mccallum2026strongstochasticflowmaps
+    authors:
+      - Sam McCallum
+      - Zander Blasingame
+      - Timothy Herschell
+      - Niklas Rindtorff
+      - Alexander Tong
+      - James Foster
+    authorNotes:
+      Sam McCallum: Equal Contribution
+      Zander Blasingame: Equal Contribution
+      admin: Equal Contribution
+      James Foster: Equal Contribution
+    sessions:
+      - kind: oral
+        day: Thu, Dec 10
+        time: 15:30–15:45
+        location: Darling Harbour Theatre
+      - kind: poster
+        day: Thu, Dec 10
+        time: 10:00–13:00
+        location: Hall 1–4
+        poster: S4212
+
+  - title: Coupling Models for One-Step Discrete Generation
+    type: poster
+    city: Atlanta
+    publication: peng2026couplingmodelsonestep
+    authors:
+      - Fred Peng
+      - Joey Bose
+      - Anru Zhang
+      - Alexander Tong
+    sessions:
+      - kind: poster
+        day: Wed, Dec 9
+        time: 10:00–13:00 EST
+        location: Hall C1
+        poster: A424
+
+workshops:
+  - short: STODY
+    name: AI for Stochastic Dynamics
+    url: https://neurips.cc/virtual/2026/workshop/137519
+    city: Sydney
+    day: Fri, Dec 11
+    time: 08:00–17:00
+    location: Room C3.2
+    papers:
+      - title: Normalizing Flow Maps
+        publication: ruscio2026normalizingflowmaps
+        type: oral
+        talk: 16:10–16:30
+        authors:
+          - Francesco Maria Ruscio
+          - Timothy James Hitge
+          - Fred Peng
+          - Danyal Rehman
+          - Zander Blasingame
+          - Nicholas Boffi
+          - Michael Bronstein
+          - Alexander Tong
+          - Joey Bose
+        authorNotes:
+          Francesco Maria Ruscio: Equal Contribution
+          Timothy James Hitge: Equal Contribution
+      - title: Global Transport Couplings for Classifier-Free Guided Flows
+        publication: petrovic2026globaltransportcouplings
+        authors:
+          - Katarina Petrović
+          - Zander Blasingame
+          - Danyal Rehman
+          - Ismail Ilkan Ceylan
+          - Michael Bronstein
+          - Stephen Zhang
+          - Lazar Atanackovic
+          - Alexander Tong
+      - title: Improved Training of Strong Stochastic Flow Maps
+        publication: blasingame2026improvedtrainingstrong
+        authors:
+          - Zander Blasingame
+          - Antonio Franca
+          - Niklas Rindtorff
+          - Alexander Tong
+
+  - short: SIMBIOCHEM
+    name: ML for Simulations in Biology & Chemistry
+    url: https://neurips.cc/virtual/2026/workshop/137515
+    city: Sydney
+    day: Fri, Dec 11
+    time: 08:00–17:00
+    location: Room C4.6–C4.7
+    papers:
+      - title: Scaling Discretized Boltzmann Generators towards Solvation Free Energy Estimation
+        publication: rindtorff2026scalingdiscretizedboltzmann
+        authors:
+          - Niklas Rindtorff
+          - Alexander Tong
+      - title: "PackSim: Fast and Open Crystal Alignment"
+        publication: mucko2026packsimfastopen
+        authors:
+          - Luka Mucko
+          - Alston Lo
+          - Austin Cheng
+          - Wojciech Matusik
+          - Alexander Tong
+          - Alan Aspuru-Guzik
+      - title: Reframing enzyme function prediction as conditional generation
+        publication: rieger2026reframingenzymefunction
+        authors:
+          - William Rieger
+          - Sebastian W. Häussermann
+          - Luca C. Herrmann
+          - Zecheng Li
+          - Béla P. Frohn
+          - Manuel Maluenda
+          - Mikael Bodén
+          - Alexander Tong
+          - Ariane Mora
+
+  - short: ICBINB
+    name: Failure Modes of AI in Biology
+    url: https://neurips.cc/virtual/2026/workshop/137508
+    city: Sydney
+    day: Fri, Dec 11
+    time: 11:00–12:15
+    location: Room C4.8
+    papers:
+      - title: Challenges of Binary Tokenization for Protein Generation
+        publication: minan2026binarytokenizationprotein
+        authors:
+          - Raúl Miñán
+          - Alexander Tong

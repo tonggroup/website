@@ -1,0 +1,340 @@
+---
+/**
+ * Terminal-style listing of a conference's papers, rendered from a
+ * src/data/conferences/*.yaml entry. Used on news posts that set
+ * `conference:` in their front matter.
+ */
+import { getCollection, type CollectionEntry } from "astro:content";
+import { buildAuthorLinkMap, resolveAuthorSlug } from "@/utils/authorLink";
+import { getAuthorSymbol } from "@/utils/authorNotes";
+
+interface Props {
+  conf: CollectionEntry<"conferences">;
+}
+
+const { conf } = Astro.props;
+const { data } = conf;
+
+const team = await getCollection("team");
+const authorLinkMap = buildAuthorLinkMap(team);
+const publications = await getCollection("publications");
+const pubIds = new Set(publications.map(p => p.id));
+
+type AuthorPart = { name: string; member: boolean };
+type AuthorGroup = { authors: AuthorPart[]; symbol: string };
+
+/** Group consecutive authors sharing an equal-contribution symbol: {A, B}* */
+function groupAuthors(authors: string[], notes?: Record<string, string>) {
+  const groups: AuthorGroup[] = [];
+  authors.forEach((name, i) => {
+    const symbol = getAuthorSymbol(name, i, authors, notes) ?? "";
+    const part = {
+      name,
+      member: resolveAuthorSlug(name, authorLinkMap) !== null,
+    };
+    const last = groups[groups.length - 1];
+    if (symbol && last && last.symbol === symbol) last.authors.push(part);
+    else groups.push({ authors: [part], symbol });
+  });
+  return groups;
+}
+
+/** The grep pattern: last names of group members appearing on the papers. */
+const allAuthors = [
+  ...data.papers.flatMap(p => p.authors),
+  ...data.workshops.flatMap(w => w.papers.flatMap(p => p.authors)),
+];
+const memberNames = [
+  ...new Set(
+    allAuthors
+      .filter(a => resolveAuthorSlug(a, authorLinkMap) !== null)
+      .map(a => a.split(/\s+/).pop()!.toLowerCase())
+  ),
+];
+const slug = conf.id;
+const total =
+  data.papers.length + data.workshops.reduce((n, w) => n + w.papers.length, 0);
+const place = data.locations.join(" & ");
+
+let counter = 0;
+const nextId = () => String(++counter).padStart(2, "0");
+const href = (p?: string) =>
+  p && pubIds.has(p) ? `/publications/${p}` : undefined;
+---
+
+<figure class="conf-term not-prose" aria-label={`${data.name} paper list`}>
+  <div class="bar">
+    <span class="dot r"></span><span class="dot y"></span><span
+      class="dot g"></span>
+    <span class="name">tonggroup@aithyra: ~/{slug}</span>
+  </div>
+  <div class="body">
+    <p class="prompt">
+      <span class="user">tonggroup</span><span class="at">@</span><span
+        class="host">aithyra</span
+      >:<span class="path">~</span>$ <span class="cmd"
+        >./list-papers.sh --conf {slug} | grep -i -E "{memberNames.join("|")}"</span
+      >
+    </p>
+    <p class="hdr">
+      Tong Group @ {data.name}{place && <b> — {place}</b>} · {total} papers found
+    </p>
+
+    {
+      data.papers.map(p => {
+        const h = href(p.publication);
+        return (
+          <div class="entry">
+            <p class="title">
+              <span class="id">[{nextId()}]</span>{" "}
+              <span class={`type ${p.type}`}>{p.type.toUpperCase()}</span>{" "}
+              {h ? <a href={h}>{p.title}</a> : p.title}
+              {p.city && <span class="muted"> · {p.city}</span>}
+            </p>
+            {p.sessions.map(s => (
+              <p class="meta">
+                <span class="kind">{s.kind === "poster" ? "poster" : "talk"}</span>{" "}
+                {s.day} · {s.time} · {s.location}
+                {s.poster && <> #{s.poster}</>}
+              </p>
+            ))}
+            <p class="authors">
+              {groupAuthors(p.authors, p.authorNotes).map((g, gi) => (
+                <>
+                  {gi > 0 && ", "}
+                  {g.symbol && g.authors.length > 1 && "{"}
+                  {g.authors.map((a, ai) => (
+                    <>
+                      {ai > 0 && ", "}
+                      {a.member ? <b>{a.name}</b> : a.name}
+                    </>
+                  ))}
+                  {g.symbol && g.authors.length > 1 && "}"}
+                  {g.symbol}
+                </>
+              ))}
+            </p>
+          </div>
+        );
+      })
+    }
+
+    {
+      data.workshops.map(w => (
+        <div class="entry">
+          <p class="title">
+            <span class="type work">{w.short}</span> {w.name}
+            {w.city && <span class="muted"> · {w.city}</span>}
+          </p>
+          <p class="meta">
+            <span class="kind">poster</span> {w.day} · {w.time} · {w.location}
+          </p>
+          {w.papers.map(p => {
+            const h = href(p.publication);
+            return (
+              <div class="sub">
+                <p class="title">
+                  <span class="id">[{nextId()}]</span>{" "}
+                  {h ? <a href={h}>{p.title}</a> : p.title}
+                  {p.type !== "poster" && (
+                    <>
+                      {" "}
+                      <span class={`type ${p.type}`}>
+                        {p.type.toUpperCase()}
+                      </span>
+                      {p.talk && <span class="muted"> {p.talk}</span>}
+                    </>
+                  )}
+                </p>
+                <p class="authors">
+                  {groupAuthors(p.authors, p.authorNotes).map((g, gi) => (
+                    <>
+                      {gi > 0 && ", "}
+                      {g.symbol && g.authors.length > 1 && "{"}
+                      {g.authors.map((a, ai) => (
+                        <>
+                          {ai > 0 && ", "}
+                          {a.member ? <b>{a.name}</b> : a.name}
+                        </>
+                      ))}
+                      {g.symbol && g.authors.length > 1 && "}"}
+                      {g.symbol}
+                    </>
+                  ))}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      ))
+    }
+
+    <p class="entry more">
+      links, times &amp; poster numbers →{" "}
+      <a href={`/conferences/${slug}`}>tong-group.com/conferences/{slug}</a>
+    </p>
+    <p class="prompt">
+      <span class="user">tonggroup</span><span class="at">@</span><span
+        class="host">aithyra</span
+      >:<span class="path">~</span>$ <span class="cursor"></span>
+    </p>
+  </div>
+</figure>
+
+<style>
+  .conf-term {
+    --t-green: #0a7a3b;
+    --t-yellow: #8a6d00;
+    --t-mauve: #6b52c9;
+    --t-blue: var(--accent);
+    --t-dim: color-mix(in srgb, var(--foreground) 55%, transparent);
+    margin: 2rem 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+    color: var(--foreground);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    box-shadow: 0 12px 40px rgb(0 0 0 / 0.12);
+  }
+  :global(html[data-theme="dark"]) .conf-term {
+    --t-green: #7ee29a;
+    --t-yellow: #f9e2af;
+    --t-mauve: #cba6f7;
+    --t-blue: #89b4fa;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+  .dot.r {
+    background: #ff5f56;
+  }
+  .dot.y {
+    background: #ffbd2e;
+  }
+  .dot.g {
+    background: #27c93f;
+  }
+  .name {
+    margin: 0 auto;
+    color: var(--t-dim);
+    font-size: 0.75rem;
+  }
+  .body {
+    padding: 16px 20px;
+  }
+  p {
+    margin: 0;
+  }
+  .prompt .user {
+    color: var(--t-green);
+  }
+  .prompt .at,
+  .muted,
+  .id,
+  .hdr,
+  .meta,
+  .authors,
+  .more {
+    color: var(--t-dim);
+  }
+  .prompt .host {
+    color: var(--t-mauve);
+  }
+  .prompt .path,
+  .hdr b,
+  .authors b,
+  .more a {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .cmd {
+    overflow-wrap: anywhere;
+  }
+  .hdr {
+    margin-top: 4px;
+  }
+  .entry {
+    margin-top: 9px;
+    padding-top: 9px;
+    border-top: 1px solid var(--border);
+  }
+  .title {
+    font-weight: 700;
+  }
+  .title a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .title a:hover {
+    text-decoration: underline;
+  }
+  .title .id,
+  .title .muted {
+    font-weight: 400;
+  }
+  .type.oral {
+    color: var(--t-green);
+  }
+  .type.poster {
+    color: var(--t-blue);
+  }
+  .type.spotlight {
+    color: var(--t-yellow);
+  }
+  .type.work {
+    color: var(--t-mauve);
+  }
+  .kind {
+    display: inline-block;
+    min-width: 6ch;
+    color: var(--accent);
+  }
+  .meta {
+    margin-top: 2px;
+  }
+  .authors {
+    margin-top: 2px;
+    font-size: 0.75rem;
+  }
+  .sub {
+    margin: 6px 0 0 4px;
+    padding-left: 10px;
+    border-left: 1px solid var(--border);
+  }
+  .more a:hover {
+    text-decoration: underline;
+  }
+  .prompt:last-child {
+    margin-top: 10px;
+  }
+  .cursor {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    background: var(--foreground);
+    vertical-align: text-bottom;
+    animation: blink 1s steps(2) infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cursor {
+      animation: none;
+    }
+  }
+</style>

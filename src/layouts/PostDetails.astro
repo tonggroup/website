@@ -1,5 +1,6 @@
 ---
-import { render, type CollectionEntry } from "astro:content";
+import { getEntry, render, type CollectionEntry } from "astro:content";
+import ConferenceTerminal from "@/components/ConferenceTerminal.astro";
 import Layout from "@/layouts/Layout.astro";
 import Footer from "@/components/Footer.astro";
 import Datetime from "@/components/Datetime.astro";
@@ -31,7 +32,12 @@ const {
   timezone,
   tags,
   hideEditPost,
+  conference,
 } = post.data;
+
+const conf = conference
+  ? await getEntry("conferences", conference)
+  : undefined;
 
 const { Content } = await render(post);
 
@@ -110,6 +116,7 @@ const nextPost =
       class="app-prose mt-8 w-full max-w-app prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)"
     >
       <Content />
+      {conf && <ConferenceTerminal conf={conf} />}
     </article>
 
     <hr class="my-8 border-dashed" />

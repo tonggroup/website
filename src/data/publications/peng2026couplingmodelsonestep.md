@@ -13,6 +13,8 @@ urlPdf: https://arxiv.org/abs/2605.07193
 links:
   - name: Paper
     url: https://arxiv.org/abs/2605.07193
+  - name: NeurIPS
+    url: https://neurips.cc/virtual/2026/poster/154013
   - name: Code
     url: https://github.com/pengzhangzhi/Coupling-Models
 ---

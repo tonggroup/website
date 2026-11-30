@@ -1,0 +1,265 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Main from "@/layouts/Main.astro";
+import AuthorList from "@/components/AuthorList.astro";
+import { buildAuthorLinkMap } from "@/utils/authorLink";
+
+export async function getStaticPaths() {
+  const conferences = await getCollection("conferences");
+  return conferences.map(conf => ({
+    params: { slug: conf.id },
+    props: { conf },
+  }));
+}
+
+interface Props {
+  conf: CollectionEntry<"conferences">;
+}
+
+type Link = { name: string; url: string };
+type Kind = "oral" | "spotlight" | "poster";
+
+const { conf } = Astro.props;
+const { data } = conf;
+
+const team = await getCollection("team");
+const authorLinkMap = buildAuthorLinkMap(team);
+const publications = await getCollection("publications");
+const pubById = new Map(publications.map(p => [p.id, p]));
+
+/** Name a link after where it points (arXiv, GitHub, ...) when it is generic. */
+function labelFor(link: Link): string {
+  const host = (() => {
+    try {
+      return new URL(link.url).hostname;
+    } catch {
+      return "";
+    }
+  })();
+  if (host.endsWith("arxiv.org")) return "arXiv";
+  if (host.endsWith("openreview.net")) return "OpenReview";
+  if (host.endsWith("github.com") && link.name === "Code") return "GitHub";
+  return link.name;
+}
+
+/** Links from the linked publication page plus any listed here, deduplicated. */
+function linksFor(paper: { publication?: string; links?: Link[] }) {
+  const fromPub = paper.publication
+    ? (pubById.get(paper.publication)?.data.links ?? [])
+    : [];
+  const seen = new Set<string>();
+  const out: Link[] = [];
+  for (const l of [...fromPub, ...(paper.links ?? [])]) {
+    if (seen.has(l.url)) continue;
+    seen.add(l.url);
+    out.push({ name: labelFor(l), url: l.url });
+  }
+  return out;
+}
+
+function pubHref(paper: { publication?: string }) {
+  return paper.publication && pubById.has(paper.publication)
+    ? `/publications/${paper.publication}`
+    : undefined;
+}
+
+const badge: Record<Kind, string> = {
+  oral: "border-green-600 text-green-700 dark:border-green-400 dark:text-green-300",
+  spotlight:
+    "border-amber-600 text-amber-700 dark:border-amber-400 dark:text-amber-300",
+  poster: "border-blue-600 text-blue-700 dark:border-blue-400 dark:text-blue-300",
+};
+
+const workshopCount = data.workshops.reduce((n, w) => n + w.papers.length, 0);
+const total = data.papers.length + workshopCount;
+const place = data.locations.join(" & ");
+---
+
+<Layout title={`${data.title} | Tong Group`} description={data.description}>
+  <Main pageTitle={data.title}>
+    <p class="mt-2 mb-6 text-gray-700 dark:text-gray-300">
+      {total} papers · {data.papers.length} main conference · {workshopCount} workshop{
+        place && <> · {place}</>
+      }
+    </p>
+    <p class="mb-8 text-sm text-gray-500 dark:text-gray-400">
+      <sup>*</sup> Equal contribution. <sup>†</sup> Equal advising. Group
+      members are linked to their team pages. Come find us at the posters!
+    </p>
+
+    {
+      data.papers.length > 0 && (
+        <section class="mb-12 space-y-4" aria-labelledby="main-conf">
+          <h2 id="main-conf" class="text-2xl font-semibold">
+            Main conference
+          </h2>
+          {data.papers.map(paper => {
+            const href = pubHref(paper);
+            const links = linksFor(paper);
+            return (
+              <article class="rounded-lg border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-800">
+                <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
+                  <span
+                    class={`rounded-full border px-2 py-0.5 font-bold tracking-wide uppercase ${badge[paper.type]}`}
+                  >
+                    {paper.type}
+                  </span>
+                  {paper.city && (
+                    <span class="text-gray-500 dark:text-gray-400">
+                      {paper.city}
+                    </span>
+                  )}
+                </div>
+                <h3 class="mb-1 text-lg font-semibold">
+                  {href ? (
+                    <a href={href} class="hover:underline">
+                      {paper.title}
+                    </a>
+                  ) : (
+                    paper.title
+                  )}
+                </h3>
+                <AuthorList
+                  authors={paper.authors}
+                  authorNotes={paper.authorNotes}
+                  authorLinkMap={authorLinkMap}
+                  class="mb-3"
+                />
+                {paper.sessions.length > 0 && (
+                  <ul class="mb-3 space-y-1 text-sm">
+                    {paper.sessions.map(s => (
+                      <li class="flex flex-wrap gap-x-2">
+                        <span class="w-16 shrink-0 font-semibold capitalize">
+                          {s.kind}
+                        </span>
+                        <span>
+                          {s.day} · {s.time} · {s.location}
+                          {s.poster && (
+                            <>
+                              {" "}
+                              · <strong>Poster #{s.poster}</strong>
+                            </>
+                          )}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {links.length > 0 && (
+                  <div class="flex flex-wrap gap-2 text-sm">
+                    {links.map(l => (
+                      <a
+                        href={l.url}
+                        class="rounded border border-gray-300 px-2 py-0.5 text-blue-600 hover:border-blue-600 dark:border-gray-600 dark:text-blue-400"
+                      >
+                        {l.name}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </section>
+      )
+    }
+
+    {
+      data.workshops.length > 0 && (
+        <section class="mt-12 space-y-4" aria-labelledby="workshops">
+          <h2 id="workshops" class="text-2xl font-semibold">
+            Workshops
+          </h2>
+          {data.workshops.map(w => (
+            <article class="rounded-lg border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-800">
+              <div class="mb-1 flex flex-wrap items-center gap-2 text-xs">
+                <span class="rounded-full border border-gray-400 px-2 py-0.5 font-bold tracking-wide text-gray-700 dark:border-gray-500 dark:text-gray-300">
+                  {w.short}
+                </span>
+                {w.city && (
+                  <span class="text-gray-500 dark:text-gray-400">{w.city}</span>
+                )}
+              </div>
+              <h3 class="text-lg font-semibold">
+                {w.url ? (
+                  <a href={w.url} class="hover:underline">
+                    {w.name}
+                  </a>
+                ) : (
+                  w.name
+                )}
+              </h3>
+              <p class="mb-3 text-sm">
+                {w.day} · {w.time} · {w.location}
+              </p>
+              <ul class="space-y-4 border-l border-gray-300 pl-4 dark:border-gray-600">
+                {w.papers.map(paper => {
+                  const href = pubHref(paper);
+                  const links = linksFor(paper);
+                  return (
+                    <li>
+                      <p class="font-semibold">
+                        {href ? (
+                          <a href={href} class="hover:underline">
+                            {paper.title}
+                          </a>
+                        ) : (
+                          paper.title
+                        )}
+                        {paper.type !== "poster" && (
+                          <span
+                            class={`ml-2 rounded-full border px-2 py-0.5 align-middle text-xs font-bold tracking-wide uppercase ${badge[paper.type]}`}
+                          >
+                            {paper.type}
+                          </span>
+                        )}
+                      </p>
+                      <AuthorList
+                        authors={paper.authors}
+                        authorNotes={paper.authorNotes}
+                        authorLinkMap={authorLinkMap}
+                        class="mt-1"
+                      />
+                      {(paper.talk || paper.poster) && (
+                        <p class="mt-1 text-sm">
+                          {paper.talk && <>Talk {paper.talk}</>}
+                          {paper.talk && paper.poster && " · "}
+                          {paper.poster && (
+                            <strong>Poster #{paper.poster}</strong>
+                          )}
+                        </p>
+                      )}
+                      {links.length > 0 && (
+                        <div class="mt-2 flex flex-wrap gap-2 text-sm">
+                          {links.map(l => (
+                            <a
+                              href={l.url}
+                              class="rounded border border-gray-300 px-2 py-0.5 text-blue-600 hover:border-blue-600 dark:border-gray-600 dark:text-blue-400"
+                            >
+                              {l.name}
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </article>
+          ))}
+        </section>
+      )
+    }
+
+    {
+      data.news && (
+        <p class="mt-10 text-sm">
+          <a href={`/news/${data.news}`} class="text-blue-600 hover:underline dark:text-blue-400">
+            Read the announcement →
+          </a>
+        </p>
+      )
+    }
+  </Main>
+</Layout>

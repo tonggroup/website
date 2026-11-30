@@ -1,8 +1,8 @@
 name: Zander Blasingame
 role: Postdoctoral Fellow
-photo: https://aithyra.at/fileadmin/_processed_/7/7/csm_ZanderBlasingame-028_fd1e2874b9.jpg
+photo: ../../assets/team/zander-blasingame.jpg
 bio: >
-  I am a postdoctoral fellow at Aithyra in Vienna, Austria working with Alex Tong where I study generative models for life sciences.
+  Zander is a postdoctoral fellow at Aithyra in Vienna, Austria, working with Alex Tong on generative modeling, stochastic processes, and sampling to solve fundamental problems in the natural sciences, such as sampling from Boltzmann distributions. He received a Ph.D. in Electrical and Computer Engineering from Clarkson University in 2025, with a focus on controllable generation with flow and diffusion models.
 email: zblasingame@aithyra.at
 github: zblasingame
 twitter: zwblasingame
@@ -13,4 +13,4 @@ specialization:
   - Neural Differential Equations
   - ODE/SDE Solvers
   - AI for Science
-  - Biometrics & Face Morphing
+  - Efficient Sampling
