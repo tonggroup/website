@@ -1,5 +1,6 @@
 ---
-import { render, type CollectionEntry } from "astro:content";
+import { getEntry, render, type CollectionEntry } from "astro:content";
+import ConferenceTerminal from "@/components/ConferenceTerminal.astro";
 import Layout from "@/layouts/Layout.astro";
 import Footer from "@/components/Footer.astro";
 import Datetime from "@/components/Datetime.astro";
@@ -31,7 +32,10 @@ const {
   timezone,
   tags,
   hideEditPost,
+  conference,
 } = post.data;
+
+const conf = conference ? await getEntry("conferences", conference) : undefined;
 
 const { Content } = await render(post);
 
@@ -110,6 +114,7 @@ const nextPost =
       class="app-prose mt-8 w-full max-w-app prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)"
     >
       <Content />
+      {conf && <ConferenceTerminal conf={conf} />}
     </article>
 
     <hr class="my-8 border-dashed" />
@@ -117,11 +122,13 @@ const nextPost =
     <EditPost class="sm:hidden" {hideEditPost} {post} />
 
     <ul class="mt-4 mb-8 flex flex-wrap gap-2 sm:my-8">
-      {tags.map(tag => (
-        <li class="flex items-center gap-0.5 rounded-full bg-gray-100 px-3 py-1 text-sm text-gray-700 dark:bg-gray-700 dark:text-gray-300">
-          {tag}
-        </li>
-      ))}
+      {
+        tags.map(tag => (
+          <li class="flex items-center gap-0.5 rounded-full bg-gray-100 px-3 py-1 text-sm text-gray-700 dark:bg-gray-700 dark:text-gray-300">
+            {tag}
+          </li>
+        ))
+      }
     </ul>
 
     <BackToTopButton />

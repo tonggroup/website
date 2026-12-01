@@ -26,12 +26,16 @@ function slugYear(slug: string): number | undefined {
 /** Text before secondary venues (“Also …”) so workshop years do not override the main paper. */
 function primaryPublicationText(publication: string): string {
   const m = publication.match(/\b(also presented|also at)\b/i);
-  return m?.index === undefined ? publication.trim() : publication.slice(0, m.index).trim();
+  return m?.index === undefined
+    ? publication.trim()
+    : publication.slice(0, m.index).trim();
 }
 
 /** arXiv new-style id YYMM.NNNNN from abs or pdf URL */
 function parseArxivIdDate(text: string): Date | null {
-  const m = text.match(/arxiv\.org\/(?:abs|pdf)\/(\d{2})(\d{2})\.\d+(?:v\d+)?/i);
+  const m = text.match(
+    /arxiv\.org\/(?:abs|pdf)\/(\d{2})(\d{2})\.\d+(?:v\d+)?/i
+  );
   if (!m) return null;
   const yy = parseInt(m[1], 10);
   const mm = parseInt(m[2], 10);

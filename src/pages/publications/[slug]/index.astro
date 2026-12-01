@@ -49,7 +49,9 @@ const venueDisplay = publicationVenueLabel(data.publication, data.urlPdf);
 >
   <Main pageTitle={data.title}>
     <section class="space-y-6">
-      <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+      <div
+        class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800"
+      >
         {
           venueDisplay && (
             <div class="border-b border-border pb-4 not-italic">
@@ -57,7 +59,7 @@ const venueDisplay = publicationVenueLabel(data.publication, data.urlPdf);
                 Publication
               </h2>
               <p
-                class="app-prose prose-p:my-0 mt-2 text-lg text-gray-800 dark:text-gray-100"
+                class="app-prose mt-2 text-lg text-gray-800 dark:text-gray-100 prose-p:my-0"
                 set:html={publicationVenueToHtml(venueDisplay)}
               />
             </div>
@@ -69,15 +71,13 @@ const venueDisplay = publicationVenueLabel(data.publication, data.urlPdf);
               <Image
                 src={data.image}
                 alt={data.title}
-                class="rounded-lg w-full max-w-2xl"
+                class="w-full max-w-2xl rounded-lg"
               />
-              {
-                data.imageCaption && (
-                  <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
-                    {data.imageCaption}
-                  </p>
-                )
-              }
+              {data.imageCaption && (
+                <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
+                  {data.imageCaption}
+                </p>
+              )}
             </div>
           )
         }
@@ -130,7 +130,7 @@ const venueDisplay = publicationVenueLabel(data.publication, data.urlPdf);
           body && (
             <div class="mt-6">
               <h2 class="text-lg font-semibold">Details</h2>
-              <div class="prose dark:prose-invert mt-2">
+              <div class="prose mt-2 dark:prose-invert">
                 <slot />
               </div>
             </div>
@@ -163,16 +163,17 @@ const venueDisplay = publicationVenueLabel(data.publication, data.urlPdf);
             )
           }
           {
-            data.links && data.links.map((link: Link) => (
-              <a
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="rounded bg-gray-200 px-4 py-2 text-sm hover:bg-blue-600 hover:text-white dark:bg-gray-700"
-              >
-                {link.name}
-              </a>
-            ))
+            data.links &&
+              data.links.map((link: Link) => (
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="rounded bg-gray-200 px-4 py-2 text-sm hover:bg-blue-600 hover:text-white dark:bg-gray-700"
+                >
+                  {link.name}
+                </a>
+              ))
           }
         </div>
 

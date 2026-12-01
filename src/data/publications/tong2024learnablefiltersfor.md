@@ -19,4 +19,3 @@ authorNotes:
   admin: Equal Contribution
   Frederik Wenkel: Equal Contribution
 ---
-

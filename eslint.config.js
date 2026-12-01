@@ -14,5 +14,9 @@ export default [
     },
   },
   { rules: { "no-console": "error" } },
+  {
+    files: ["scripts/**", "convert-publications.js", "fix-publications.js"],
+    rules: { "no-console": "off" },
+  },
   { ignores: ["dist/**", ".astro", "public/pagefind/**"] },
 ];

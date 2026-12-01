@@ -11,8 +11,13 @@ interface Props {
   venueHtmlById?: Record<string, string>;
 }
 
-const { bibliography, defaultFormat = "apa", title, publicationSlugs, venueHtmlById } =
-  Astro.props;
+const {
+  bibliography,
+  defaultFormat = "apa",
+  title,
+  publicationSlugs,
+  venueHtmlById,
+} = Astro.props;
 ---
 
 <section class="citations-section space-y-6">
@@ -79,7 +84,9 @@ const { bibliography, defaultFormat = "apa", title, publicationSlugs, venueHtmlB
             citation={entry}
             formatted={bibliography.formatted[entry.id]}
             defaultFormat={defaultFormat}
-            publicationSlug={publicationSlugs?.has(entry.id) ? entry.id : undefined}
+            publicationSlug={
+              publicationSlugs?.has(entry.id) ? entry.id : undefined
+            }
             venueHtml={venueHtmlById?.[entry.id]}
           />
         </div>
@@ -101,12 +108,12 @@ const { bibliography, defaultFormat = "apa", title, publicationSlugs, venueHtmlB
 <script
   is:inline
   define:vars={{
-    entries: JSON.stringify(bibliography.entries),
-    formatted: JSON.stringify(bibliography.formatted),
+    entriesJson: JSON.stringify(bibliography.entries),
+    formattedJson: JSON.stringify(bibliography.formatted),
   }}
 >
-  const entries = JSON.parse(entries);
-  const formatted = JSON.parse(formatted);
+  const entries = JSON.parse(entriesJson);
+  const formatted = JSON.parse(formattedJson);
 
   // Format toggle
   document.querySelectorAll(".format-toggle").forEach(button => {

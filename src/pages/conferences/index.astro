@@ -1,0 +1,45 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Main from "@/layouts/Main.astro";
+
+const conferences = (await getCollection("conferences")).sort((a, b) =>
+  b.id.localeCompare(a.id)
+);
+---
+
+<Layout
+  title="Conferences | Tong Group"
+  description="Where to find the Tong Group at upcoming conferences"
+>
+  <Main
+    pageTitle="Conferences"
+    pageDesc="Talks, posters, and workshop papers at upcoming conferences"
+  >
+    <ul class="space-y-4">
+      {
+        conferences.map(c => {
+          const count =
+            c.data.papers.length +
+            c.data.workshops.reduce((n, w) => n + w.papers.length, 0);
+          return (
+            <li>
+              <a
+                href={`/conferences/${c.id}`}
+                class="text-lg font-semibold text-blue-600 hover:underline dark:text-blue-400"
+              >
+                {c.data.name}
+              </a>
+              <span class="text-sm text-gray-500 dark:text-gray-400">
+                {" "}
+                · {count} papers
+                {c.data.locations.length > 0 &&
+                  ` · ${c.data.locations.join(" & ")}`}
+              </span>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </Main>
+</Layout>

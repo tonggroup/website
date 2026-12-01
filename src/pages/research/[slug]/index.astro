@@ -51,17 +51,14 @@ const pubs = (data.publications ?? [])
   );
 ---
 
-<Layout
-  title={`Research | ${data.title}`}
-  description={data.description}
->
+<Layout title={`Research | ${data.title}`} description={data.description}>
   <Main pageTitle={data.title} pageDesc={data.description}>
     <section class="space-y-8">
       {/* Overview prose */}
       <div
         class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800"
       >
-        <div class="prose prose-gray max-w-none dark:prose-invert">
+        <div class="prose max-w-none prose-gray dark:prose-invert">
           <Content />
         </div>
 
@@ -81,9 +78,7 @@ const pubs = (data.publications ?? [])
       {/* People */}
       {
         members.length > 0 && (
-          <div
-            class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800"
-          >
+          <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
             <h2 class="text-xl font-semibold">People</h2>
             <div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
               {members.map(member => (
@@ -120,9 +115,7 @@ const pubs = (data.publications ?? [])
       {/* Selected Publications */}
       {
         pubs.length > 0 && (
-          <div
-            class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800"
-          >
+          <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
             <h2 class="text-xl font-semibold">Selected Publications</h2>
             <ul class="mt-4 space-y-4">
               {pubs.map(pub => {
@@ -146,10 +139,20 @@ const pubs = (data.publications ?? [])
                         <>
                           {i > 0 && ", "}
                           {(() => {
-                            const authorSlug = resolveAuthorSlug(author, authorLinkMap);
-                            return authorSlug
-                              ? <a href={`/team/${authorSlug}`} class="text-blue-600 hover:underline dark:text-blue-400">{author}</a>
-                              : author;
+                            const authorSlug = resolveAuthorSlug(
+                              author,
+                              authorLinkMap
+                            );
+                            return authorSlug ? (
+                              <a
+                                href={`/team/${authorSlug}`}
+                                class="text-blue-600 hover:underline dark:text-blue-400"
+                              >
+                                {author}
+                              </a>
+                            ) : (
+                              author
+                            );
                           })()}
                         </>
                       ))}
@@ -177,9 +180,7 @@ const pubs = (data.publications ?? [])
       {/* External links */}
       {
         data.links && data.links.length > 0 && (
-          <div
-            class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800"
-          >
+          <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
             <h2 class="text-xl font-semibold">Links</h2>
             <div class="mt-4 flex flex-wrap gap-2">
               {data.links.map(link => (

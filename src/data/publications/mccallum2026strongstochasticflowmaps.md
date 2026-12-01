@@ -15,10 +15,18 @@ urlPdf: https://arxiv.org/abs/2606.01086
 links:
   - name: Paper
     url: https://arxiv.org/abs/2606.01086
+  - name: NeurIPS
+    url: https://neurips.cc/virtual/2026/oral/149476
+  - name: OpenReview
+    url: https://openreview.net/forum?id=X0Bj1j4vbW
   - name: Code
     url: https://github.com/sammccallum/ssfm
+  - name: Hugging Face
+    url: https://huggingface.co/niklastr/chignolin-SSFM
   - name: Slides
     url: https://zblasingame.github.io/slides/ssfm/slides.html
+  - name: Video
+    url: https://www.youtube.com/watch?v=sCKcp8K1-TI
 authorNotes:
   Sam McCallum: Equal Contribution
   Zander W. Blasingame: Equal Contribution

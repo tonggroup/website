@@ -10,9 +10,12 @@ interface Window {
 
 declare module "@citation-js/core" {
   export class Cite {
-    constructor(data: string | object | any[], options?: any);
-    get(): any[];
-    format(format: string, options?: any): string | any;
+    constructor(
+      data: string | object | unknown[],
+      options?: Record<string, unknown>
+    );
+    get(): unknown[];
+    format(format: string, options?: Record<string, unknown>): string;
   }
 }
 

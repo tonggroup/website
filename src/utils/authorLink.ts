@@ -34,10 +34,7 @@ function authorKey(name: string): string | null {
   return `${first}-${last}`;
 }
 
-export type AuthorLinkMap = Map<
-  string,
-  { slug: string; firstName: string }[]
->; // authorKey -> candidate members
+export type AuthorLinkMap = Map<string, { slug: string; firstName: string }[]>; // authorKey -> candidate members
 
 /** Build a lookup map from the team collection. */
 export function buildAuthorLinkMap(

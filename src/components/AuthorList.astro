@@ -1,9 +1,6 @@
 ---
 import { getAuthorSymbol } from "@/utils/authorNotes";
-import {
-  resolveAuthorSlug,
-  type AuthorLinkMap,
-} from "@/utils/authorLink";
+import { resolveAuthorSlug, type AuthorLinkMap } from "@/utils/authorLink";
 
 interface Props {
   authors: string[];
@@ -29,4 +26,33 @@ const items = authors.map((author: string, i: number) => {
 });
 ---
 
-<p class={`text-sm text-gray-600 dark:text-gray-400 ${className}`}>{items.map(({ i, slug, symbol, author }) => (slug ? <><span>{i > 0 && ", "}</span><a href={`/team/${slug}`} class="text-blue-600 hover:underline dark:text-blue-400">{author}{symbol && <sup>{symbol}</sup>}</a></> : <><span>{i > 0 && ", "}</span><span>{author}{symbol && <sup>{symbol}</sup>}</span></>))}</p>
+<p class={`text-sm text-gray-600 dark:text-gray-400 ${className}`}>
+  {
+    items.map(({ i, slug, symbol, author }) =>
+      slug ? (
+        <>
+          <>
+            <span>{i > 0 && ", "}</span>
+            <a
+              href={`/team/${slug}`}
+              class="text-blue-600 hover:underline dark:text-blue-400"
+            >
+              {author}
+              {symbol && <sup>{symbol}</sup>}
+            </a>
+          </>
+        </>
+      ) : (
+        <>
+          <>
+            <span>{i > 0 && ", "}</span>
+            <span>
+              {author}
+              {symbol && <sup>{symbol}</sup>}
+            </span>
+          </>
+        </>
+      )
+    )
+  }
+</p>
