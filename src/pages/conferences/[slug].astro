@@ -210,10 +210,8 @@ const place = data.locations.join(" & ");
                           paper.title
                         )}
                         {paper.type !== "poster" && (
-                          <span
-                            class={`ml-2 rounded-full border px-2 py-0.5 align-middle text-xs font-bold tracking-wide uppercase ${badge[paper.type]}`}
-                          >
-                            {paper.type}
+                          <span class="ml-2 rounded-full border border-purple-600 px-2 py-0.5 align-middle text-xs font-bold tracking-wide text-purple-700 uppercase dark:border-purple-400 dark:text-purple-300">
+                            workshop {paper.type}
                           </span>
                         )}
                       </p>
