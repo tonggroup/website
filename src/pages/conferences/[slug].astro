@@ -38,6 +38,7 @@ function labelFor(link: Link): string {
     }
   })();
   if (host.endsWith("arxiv.org")) return "arXiv";
+  if (host.endsWith("biorxiv.org")) return "bioRxiv";
   if (host.endsWith("openreview.net")) return "OpenReview";
   if (host.endsWith("github.com") && link.name === "Code") return "GitHub";
   return link.name;
