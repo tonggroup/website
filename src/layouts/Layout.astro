@@ -115,9 +115,8 @@ function buildJsonLd(): Record<string, unknown> {
       return article;
     }
     case "scholarlyArticle": {
-      const authors =
-        articleAuthors?.length ?
-          articleAuthors.map(name => ({
+      const authors = articleAuthors?.length
+        ? articleAuthors.map(name => ({
             "@type": "Person",
             name,
           }))

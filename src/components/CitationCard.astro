@@ -40,100 +40,78 @@ const doiLink =
   publicationSlug ? (
     <a
       href={`/publications/${publicationSlug}`}
-      class="block citation-card space-y-2 rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800 hover:border-blue-500 dark:hover:border-blue-500"
+      class="citation-card block space-y-2 rounded-lg border border-gray-200 bg-white p-4 hover:border-blue-500 dark:border-gray-700 dark:bg-gray-800 dark:hover:border-blue-500"
     >
       <h3 class="line-clamp-2 text-lg leading-tight font-semibold text-blue-600 dark:text-blue-400">
         {citation.title}
       </h3>
-      {
-        authors && (
-          <p class="line-clamp-2 text-sm text-gray-600 dark:text-gray-400">
-            {authors}
-          </p>
-        )
-      }
-      {
-        venueHtml && (
-          <p
-            class="line-clamp-2 text-sm text-gray-700 dark:text-gray-200"
-            set:html={venueHtml}
-          />
-        )
-      }
+      {authors && (
+        <p class="line-clamp-2 text-sm text-gray-600 dark:text-gray-400">
+          {authors}
+        </p>
+      )}
+      {venueHtml && (
+        <p
+          class="line-clamp-2 text-sm text-gray-700 dark:text-gray-200"
+          set:html={venueHtml}
+        />
+      )}
       {year && <p class="text-xs text-gray-500 dark:text-gray-500">{year}</p>}
       <div
         class="prose prose-sm line-clamp-3 max-w-none text-sm dark:prose-invert"
         set:html={formatted[defaultFormat]}
       />
       <div class="flex flex-wrap gap-2 pt-2">
-        {
-          doiLink && (
-            <span class="text-sm text-blue-600 dark:text-blue-400">
-              DOI ↗
-            </span>
-          )
-        }
-        {
-          citation.URL && (
-            <span class="text-sm text-blue-600 dark:text-blue-400">
-              Paper ↗
-            </span>
-          )
-        }
+        {doiLink && (
+          <span class="text-sm text-blue-600 dark:text-blue-400">DOI ↗</span>
+        )}
+        {citation.URL && (
+          <span class="text-sm text-blue-600 dark:text-blue-400">Paper ↗</span>
+        )}
       </div>
     </a>
   ) : (
-    <article
-      class="citation-card space-y-2 rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800"
-    >
+    <article class="citation-card space-y-2 rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
       <h3 class="line-clamp-2 text-lg leading-tight font-semibold">
         {citation.title}
       </h3>
-      {
-        authors && (
-          <p class="line-clamp-2 text-sm text-gray-600 dark:text-gray-400">
-            {authors}
-          </p>
-        )
-      }
-      {
-        venueHtml && (
-          <p
-            class="line-clamp-2 text-sm text-gray-700 dark:text-gray-200"
-            set:html={venueHtml}
-          />
-        )
-      }
+      {authors && (
+        <p class="line-clamp-2 text-sm text-gray-600 dark:text-gray-400">
+          {authors}
+        </p>
+      )}
+      {venueHtml && (
+        <p
+          class="line-clamp-2 text-sm text-gray-700 dark:text-gray-200"
+          set:html={venueHtml}
+        />
+      )}
       {year && <p class="text-xs text-gray-500 dark:text-gray-500">{year}</p>}
       <div
         class="prose prose-sm line-clamp-3 max-w-none text-sm dark:prose-invert"
         set:html={formatted[defaultFormat]}
       />
       <div class="flex flex-wrap gap-2 pt-2">
-        {
-          doiLink && (
-            <a
-              href={doiLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-sm text-blue-600 hover:underline dark:text-blue-400"
-            >
-              DOI ↗
-            </a>
-          )
-        }
-        {
-          citation.URL && (
-            <a
-              href={citation.URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-sm text-blue-600 hover:underline dark:text-blue-400"
-            >
-              Paper ↗
-            </a>
-          )
-        }
+        {doiLink && (
+          <a
+            href={doiLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm text-blue-600 hover:underline dark:text-blue-400"
+          >
+            DOI ↗
+          </a>
+        )}
+        {citation.URL && (
+          <a
+            href={citation.URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm text-blue-600 hover:underline dark:text-blue-400"
+          >
+            Paper ↗
+          </a>
+        )}
       </div>
     </article>
   )

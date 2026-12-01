@@ -37,7 +37,7 @@ const mailto = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&bo
 ---
 
 <section
-  class="rounded-lg border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800 sm:p-8"
+  class="rounded-lg border border-gray-200 bg-white p-6 sm:p-8 dark:border-gray-700 dark:bg-gray-800"
 >
   <h2 class="mb-6 text-2xl font-semibold tracking-wide">How to apply</h2>
   <ol class="mb-6 space-y-4">
@@ -51,7 +51,9 @@ const mailto = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&bo
             <h3 class="text-base font-semibold text-gray-900 dark:text-white">
               {step.title}
             </h3>
-            <p class="mt-1 text-sm text-gray-700 dark:text-gray-300">{step.body}</p>
+            <p class="mt-1 text-sm text-gray-700 dark:text-gray-300">
+              {step.body}
+            </p>
           </div>
         </li>
       ))
@@ -63,8 +65,8 @@ const mailto = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&bo
       Suggested email template
     </h3>
     <p class="mb-3 text-sm text-gray-700 dark:text-gray-300">
-      Click below to open your mail client with a prefilled template. Replace the
-      placeholders with your details.
+      Click below to open your mail client with a prefilled template. Replace
+      the placeholders with your details.
     </p>
     <a
       href={mailto}

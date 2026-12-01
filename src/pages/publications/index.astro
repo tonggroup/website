@@ -40,7 +40,8 @@ for (const pub of publications) {
     existingDate: pub.data.date,
   });
   const year = sortDate.getUTCFullYear();
-  const tail = recentPublicationYearGroups[recentPublicationYearGroups.length - 1];
+  const tail =
+    recentPublicationYearGroups[recentPublicationYearGroups.length - 1];
   if (!tail || tail.year !== year) {
     recentPublicationYearGroups.push({ year, pubs: [pub] });
   } else {
@@ -92,14 +93,12 @@ for (const pub of publications) {
                             authorLinkMap={authorLinkMap}
                             class="mb-2"
                           />
-                          {
-                            venueLabel && (
-                              <p
-                                class="mb-2 line-clamp-2 text-sm text-gray-700 dark:text-gray-300"
-                                set:html={publicationVenueToHtml(venueLabel)}
-                              />
-                            )
-                          }
+                          {venueLabel && (
+                            <p
+                              class="mb-2 line-clamp-2 text-sm text-gray-700 dark:text-gray-300"
+                              set:html={publicationVenueToHtml(venueLabel)}
+                            />
+                          )}
                           <p class="mb-2 text-xs text-gray-500 dark:text-gray-500">
                             {inferPublicationSortDate({
                               slug: pub.id,
@@ -109,7 +108,9 @@ for (const pub of publications) {
                             }).toLocaleDateString()}
                           </p>
                           {pub.data.abstract && (
-                            <p class="line-clamp-3 text-sm">{pub.data.abstract}</p>
+                            <p class="line-clamp-3 text-sm">
+                              {pub.data.abstract}
+                            </p>
                           )}
                           {pub.data.urlPdf && (
                             <a

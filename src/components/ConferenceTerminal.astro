@@ -64,8 +64,8 @@ const href = (p?: string) =>
 
 <figure class="conf-term not-prose" aria-label={`${data.name} paper list`}>
   <div class="bar">
-    <span class="dot r"></span><span class="dot y"></span><span
-      class="dot g"></span>
+    <span class="dot r"></span><span class="dot y"></span><span class="dot g"
+    ></span>
     <span class="name">tonggroup@aithyra: ~/{slug}</span>
   </div>
   <div class="body">
@@ -73,7 +73,9 @@ const href = (p?: string) =>
       <span class="user">tonggroup</span><span class="at">@</span><span
         class="host">aithyra</span
       >:<span class="path">~</span>$ <span class="cmd"
-        >./list-papers.sh --conf {slug} | grep -i -E "{memberNames.join("|")}"</span
+        >./list-papers.sh --conf {slug} | grep -i -E "{
+          memberNames.join("|")
+        }"</span
       >
     </p>
     <p class="hdr">
@@ -93,7 +95,9 @@ const href = (p?: string) =>
             </p>
             {p.sessions.map(s => (
               <p class="meta">
-                <span class="kind">{s.kind === "poster" ? "poster" : "talk"}</span>{" "}
+                <span class="kind">
+                  {s.kind === "poster" ? "poster" : "talk"}
+                </span>{" "}
                 {s.day} · {s.time} · {s.location}
                 {s.poster && <> #{s.poster}</>}
               </p>

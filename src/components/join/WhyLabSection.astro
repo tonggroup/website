@@ -29,12 +29,15 @@ const reasons = [
   {
     title: "Open science culture",
     body: "We release code and preprints openly. See the lab on GitHub for our libraries on flow matching and related methods — you'll be contributing to tools used across the community.",
-    bodyHtml: "We release code and preprints openly. See the lab on <a href=\"https://github.com/tonggroup\" class=\"text-blue-600 dark:text-blue-400 hover:underline\">GitHub</a> for our libraries on flow matching and related methods — you'll be contributing to tools used across the community.",
+    bodyHtml:
+      'We release code and preprints openly. See the lab on <a href="https://github.com/tonggroup" class="text-blue-600 dark:text-blue-400 hover:underline">GitHub</a> for our libraries on flow matching and related methods — you\'ll be contributing to tools used across the community.',
   },
 ];
 ---
 
-<section class="rounded-lg border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800 sm:p-8">
+<section
+  class="rounded-lg border border-gray-200 bg-white p-6 sm:p-8 dark:border-gray-700 dark:bg-gray-800"
+>
   <h2 class="mb-6 text-2xl font-semibold tracking-wide">Why join the lab</h2>
   <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
     {
@@ -43,7 +46,10 @@ const reasons = [
           <h3 class="mb-2 text-base font-semibold text-blue-600 dark:text-blue-400">
             {reason.title}
           </h3>
-            <p class="text-sm text-gray-700 dark:text-gray-300" set:html={reason.bodyHtml ?? reason.body} />
+          <p
+            class="text-sm text-gray-700 dark:text-gray-300"
+            set:html={reason.bodyHtml ?? reason.body}
+          />
         </div>
       ))
     }

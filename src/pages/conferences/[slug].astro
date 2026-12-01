@@ -69,7 +69,8 @@ const badge: Record<Kind, string> = {
   oral: "border-green-600 text-green-700 dark:border-green-400 dark:text-green-300",
   spotlight:
     "border-amber-600 text-amber-700 dark:border-amber-400 dark:text-amber-300",
-  poster: "border-blue-600 text-blue-700 dark:border-blue-400 dark:text-blue-300",
+  poster:
+    "border-blue-600 text-blue-700 dark:border-blue-400 dark:text-blue-300",
 };
 
 const workshopCount = data.workshops.reduce((n, w) => n + w.papers.length, 0);
@@ -85,8 +86,8 @@ const place = data.locations.join(" & ");
       }
     </p>
     <p class="mb-8 text-sm text-gray-500 dark:text-gray-400">
-      <sup>*</sup> Equal contribution. <sup>†</sup> Equal advising. Group
-      members are linked to their team pages. Come find us at the posters!
+      <sup>*</sup> Equal contribution. <sup>†</sup> Equal advising. Group members
+      are linked to their team pages. Come find us at the posters!
     </p>
 
     {
@@ -256,7 +257,10 @@ const place = data.locations.join(" & ");
     {
       data.news && (
         <p class="mt-10 text-sm">
-          <a href={`/news/${data.news}`} class="text-blue-600 hover:underline dark:text-blue-400">
+          <a
+            href={`/news/${data.news}`}
+            class="text-blue-600 hover:underline dark:text-blue-400"
+          >
             Read the announcement →
           </a>
         </p>

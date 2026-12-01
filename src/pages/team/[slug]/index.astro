@@ -143,7 +143,9 @@ const memberPubs = publications
           data.coSupervisors && data.coSupervisors.length > 0 && (
             <div class="mt-4">
               <h3 class="text-md font-semibold">
-                {data.role.toLowerCase().includes("visiting") ? "Primary supervisor" : "Co-supervisors"}
+                {data.role.toLowerCase().includes("visiting")
+                  ? "Primary supervisor"
+                  : "Co-supervisors"}
               </h3>
               <p class="mt-1 text-sm text-gray-600 dark:text-gray-300">
                 {data.coSupervisors.join(", ")}
@@ -188,9 +190,7 @@ const memberPubs = publications
 
       {
         memberPubs.length > 0 && (
-          <div
-            class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800"
-          >
+          <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
             <h2 class="text-xl font-semibold">Publications</h2>
             <ul class="mt-4 space-y-4">
               {memberPubs.map(pub => {
