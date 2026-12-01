@@ -19,4 +19,4 @@ We welcome PhD applicants who are excited about developing new machine learning 
 
 We accept PhD students through the [**Aithyra PhD program**](https://phd.aithyra.at/). See the FAQ for details, and contact Alex during the application cycle.
 
-**The PhD call is now open** and closes November 1st, for PhD students starting September 2027.
+The Aithyra PhD call for the September 2027 cohort closed on November 1, 2026; applications typically open in autumn each year for the following September intake. Feel free to reach out ahead of the next call.

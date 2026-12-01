@@ -15,7 +15,11 @@ members:
   - fred-zhangzhi-peng
   - alicja-maksymiuk
   - raul-minan
+  - maximilian-guidi
 publications:
+  - rieger2026reframingenzymefunction
+  - mucko2026packsimfastopen
+  - minan2026binarytokenizationprotein
   - avishekjoeybose2024sestochasticflowmatching
   - guillaumehuguet2024sequenceaugmentedseflowmatching
   - rectorbrooks2026generalmultimodalprotein

@@ -11,12 +11,17 @@ members:
   - alexander-tong
   - zander-blasingame
   - antonio-franca
-  - luka-mucko
   - katarina-petrovic
   - charlie-tan
-  - danyal-rehman
   - fred-zhangzhi-peng
+  - kacper-wyrwal
+  - romeo-passaro
 publications:
+  - blasingame2026improvedtrainingstrong
+  - ruscio2026normalizingflowmaps
+  - petrovic2026globaltransportcouplings
+  - blasingame2026rexafamily
+  - passaro2026stochasticfewstep
   - tong2023improvingandgeneralizing
   - vincentpauline2025foundationsofdiffusion
   - kacperwyrwal2026topologicalflowmatching

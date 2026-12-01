@@ -1,12 +1,15 @@
 ---
 title: "Reframing enzyme function prediction as conditional generation"
 authors:
-  - William Rieger
+  - William J. F. Rieger
   - Sebastian W. Häussermann
   - Luca C. Herrmann
   - Zecheng Li
   - Béla P. Frohn
   - Manuel Maluenda
+  - Gabriela Lobinska
+  - Sahil Loomba
+  - Julia C. Reisenbauer
   - Mikael Bodén
   - Alexander Tong
   - Ariane Mora

@@ -94,6 +94,10 @@ workshops:
           - Stephen Zhang
           - Lazar Atanackovic
           - Alexander Tong
+        authorNotes:
+          Stephen Zhang: Equal advising
+          Lazar Atanackovic: Equal advising
+          admin: Equal advising
       - title: Improved Training of Strong Stochastic Flow Maps
         publication: blasingame2026improvedtrainingstrong
         authors:
@@ -127,12 +131,15 @@ workshops:
       - title: Reframing enzyme function prediction as conditional generation
         publication: rieger2026reframingenzymefunction
         authors:
-          - William Rieger
+          - William J. F. Rieger
           - Sebastian W. Häussermann
           - Luca C. Herrmann
           - Zecheng Li
           - Béla P. Frohn
           - Manuel Maluenda
+          - Gabriela Lobinska
+          - Sahil Loomba
+          - Julia C. Reisenbauer
           - Mikael Bodén
           - Alexander Tong
           - Ariane Mora
