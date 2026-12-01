@@ -12,7 +12,7 @@ authors:
   - Christine L. Chaffer
   - Smita Krishnaswamy
 date: 2023-04-01
-publication: "In *BioRxiv*"
+publication: "In *bioRxiv*"
 urlPdf: https://www.biorxiv.org/content/10.1101/2023.03.28.534644
 links:
   - name: Paper

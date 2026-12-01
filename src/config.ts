@@ -1,5 +1,5 @@
 export const SITE = {
-  website: "https://tong-group.com/",
+  website: "https://tonggroup.org/",
   author: "Alexander Tong",
   profile: "https://alextong.net/",
   desc: "Tong Group - Research team at the intersection of machine learning and life sciences, focusing on generative modeling, flow models, optimal transport, and protein design.",

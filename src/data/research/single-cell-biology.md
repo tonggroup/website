@@ -11,6 +11,7 @@ image: ../../assets/research/single-cell-biology.png
 members:
   - alexander-tong
   - katarina-petrovic
+  - sebastian-bauer
 publications:
   - tong2020trajectorynetadynamic
   - guillaumehuguet2022manifoldinterpolatingoptimaltransport

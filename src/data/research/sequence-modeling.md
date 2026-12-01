@@ -10,8 +10,6 @@ tags:
 image: ../../assets/research/sequence-modeling.png
 members:
   - fred-zhangzhi-peng
-  - danyal-rehman
-  - luka-mucko
   - antonio-franca
   - alexander-tong
 publications:

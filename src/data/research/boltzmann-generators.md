@@ -10,11 +10,13 @@ tags:
 image: ../../assets/research/boltzmann-generators.png
 gif: /research/robin.gif
 members:
+  - alexander-tong
   - zander-blasingame
   - charlie-tan
-  - danyal-rehman
   - niklas-rindtorff
 publications:
+  - rindtorff2026scalingdiscretizedboltzmann
+  - ruscio2026normalizingflowmaps
   - taraakhoundsadegh2024iterateddenoisingenergy
   - taraakhoundsadegh2025progressiveinferencetimeannealing
   - charliebtan2025scalableequilibriumsampling

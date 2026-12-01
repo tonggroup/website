@@ -2,7 +2,13 @@ name: Maximilian Guidi
 role: PhD Student
 photo: ../../assets/team/maximilian-guidi.jpg
 bio: >
-  Max joins the group as a PhD student in September 2026. He holds a
+  Max joined the group as a PhD student in September 2026. He holds a
   master's degree from the ETH Zurich Department of Mathematics, and has
   visited Debbie Marks' lab at Harvard and Bruno Correia's lab at EPFL.
+email: mguidi@aithyra.at
+specialization:
+  - Generative Modeling
+  - Protein & Ligand Design
+  - Graph Neural Networks
+  - Structural Biology
 joined: September 2026

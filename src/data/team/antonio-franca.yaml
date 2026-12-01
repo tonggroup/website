@@ -1,6 +1,6 @@
 name: Antonio Franca
 role: PhD Student
-photo: https://aithyra.at/fileadmin/_processed_/0/e/csm_AntonioFranca-2_8fbd842967.jpg
+photo: ../../assets/team/antonio-franca.jpg
 bio: >
   Antonio focuses on diffusion model training strategies and efficient inference for scientific applications. His research covers scalable approximate inference and biologically realistic generative modeling.
 email: afranca@aithyra.at
